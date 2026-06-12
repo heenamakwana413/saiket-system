@@ -1,0 +1,136 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <style>
+        body{
+        font-family: cursive;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        }
+
+        .quiz-box{
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        .option{
+            margin: 10px 0;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: #f4f4f4;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+    }
+
+    button:hover{
+        background: darkgreen;
+    }
+
+
+    </style>
+    <body>
+        <div class="quiz-box">
+            <h2>Quiz App</h2>
+
+            <h3 id="question"></h3>
+        <div id="answers"></div>
+        <br>
+
+        <button onclick="nextQuestion()">Next</button>
+        </div>
+
+        <script>
+            const quiz = [
+                {
+                    question:"HTML stand for ?",
+                    answers:["Hyper Text Markup Language",
+                        "Home Tool Markup Language",
+                        "Hyper-links Text"
+                    ],
+                    correct:"Hyper Text Markup Language"
+                },
+
+                {
+                    question:"CSs is used for ?",
+                    answers:["Styling","Database","Functionality"
+                    ],
+                    correct:"Styling"
+                },
+
+                {
+                    question:"Java Script used for ?",
+                    answers:["Database","Functionality","Storage"
+                    ],
+                    correct:"Functionality"
+                },
+
+            ];
+
+            let currect = 0;
+            let score = 0;
+
+            function loadQuestion(){
+                let q = quiz[currect];
+
+                document.getElementById("question").innerHTML= q.question;
+
+                let options="";
+
+                q.answers.forEach(answer => {
+                    options +=  `
+                    <div class="option">
+                        <input type="radio" name="answer" value="${answer}">
+                        ${answer}
+                    </div>
+                    `;
+                });
+
+                document.getElementById("answers").innerHTML = options;
+            }
+
+            function nextQuestion(){
+                let selected = 
+                document.querySelector('input[name="answer"]:checked');
+
+                if(selected == null) {
+                    alert("select answer first");
+                    return;
+                }
+
+                if(selected.value == quiz[currect].correct){
+                    score++;
+                }
+
+                currect++
+
+                if(currect < quiz.length){
+                    loadQuestion();
+                }else{
+                    document.querySelector(".quiz-box").innerHTML=`<h2>Your Score : ${score}/3</h2>`;
+                }
+            }
+
+            loadQuestion();
+        </script>
+
+    </body>
+    </html>

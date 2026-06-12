@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+body{
+    font-family: cursive;
+    padding: 0;
+    margin: 0;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120vh;
+}
+
+.box{
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+    width: 320px;
+    padding: 20px;
+    background-color: white;
+}
+
+h2{
+    text-align: center;
+}
+
+input{
+    width: 65%;
+    padding: 10px;
+}
+
+button{
+  padding: 10px;
+  cursor: pointer;
+}
+
+li{
+  margin-top: 10px;
+}
+
+.done{
+  text-decoration: line-through;
+  color: gray;
+}
+
+
+
+</style>
+
+<body>
+  <div class="box">
+    <h2>Database Record</h2>
+    <input type="text" name="name" id="name" placeholder="Enter recorder">
+    <button onclick="add()">Add</button>
+
+    <ul id="list"></ul>
+  </div>
+  
+  <script>
+  function add() {
+    let name = document.getElementById("name").value;
+    if(name == ""){
+      alert("Enter value");
+      return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML= `
+    <span>${name}</span>
+      <button onClick="done(this)">Done</button>
+      <button onClick="edit(this)">Edit</button>
+      <button onClick="Delete(this)">Delete</button>
+    `;
+
+    document.getElementById("list").appendChild(li);
+    document.getElementById("name").value = "";
+}
+
+function done(btn){
+  btn.parentElement.querySelector("span").classList.toggle("done");
+}
+
+function edit(btn){
+  let span = btn.parentElement.querySelector("span");
+  let newName = prompt("Enter new Name: ");
+  span.innerText = newName;
+}
+
+function Delete(btn){
+  btn.parentElement.remove();
+}
+
+  </script>
+</body>
+</html>
